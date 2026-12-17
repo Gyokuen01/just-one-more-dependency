@@ -15,6 +15,9 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: one line, 1..200 characters. Fail loudly here rather
+    # than ship an invalid entry if the line is ever edited longer.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 200, len(LINE)
     target_dir = "/output"
     try:
         os.makedirs(target_dir, exist_ok=True)
